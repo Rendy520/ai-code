@@ -2,8 +2,13 @@
   <a-layout-footer class="footer">
     <div class="footer-content">
       <p class="copyright">
-        <a target="_blank" rel="noopener noreferrer" class="author-link">
-          小帅开发
+        <a
+          href="https://www.codefather.cn"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="author-link"
+        >
+          编程导航原创项目 by 程序员鱼皮
         </a>
       </p>
     </div>
@@ -19,8 +24,10 @@
   background: #efefef;
   text-align: center;
   padding: 20px;
-  position: relative;
-  margin-top: 50px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
 }
 
 .copyright {
