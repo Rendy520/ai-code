@@ -1,0 +1,11 @@
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: https://api.deepseek.com
+      api-key: sk-827780a75e234861a10c6cff3c923a95
+      model-name: deepseek-chat
+      log-requests: true
+      log-responses: true
+      max-tokens: 6000
+      strict-json-schema: true
+      response-format: json_object
