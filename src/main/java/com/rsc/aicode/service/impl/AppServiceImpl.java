@@ -2,20 +2,26 @@ package com.rsc.aicode.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.StrUtil;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
+import com.rsc.aicode.core.AiCodeGeneratorFacade;
 import com.rsc.aicode.exception.BusinessException;
 import com.rsc.aicode.exception.ErrorCode;
+import com.rsc.aicode.exception.ThrowUtils;
 import com.rsc.aicode.model.dto.app.AppQueryRequest;
 import com.rsc.aicode.model.entity.App;
 import com.rsc.aicode.mapper.AppMapper;
 import com.rsc.aicode.model.entity.User;
+import com.rsc.aicode.model.enums.CodeGenTypeEnum;
 import com.rsc.aicode.model.vo.AppVO;
 import com.rsc.aicode.model.vo.UserVO;
 import com.rsc.aicode.service.AppService;
 import com.rsc.aicode.service.UserService;
 import jakarta.annotation.Resource;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,6 +39,8 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App>  implements AppS
 
     @Resource
     private UserService userService;
+    @Autowired
+    private AiCodeGeneratorFacade aiCodeGeneratorFacade;
 
     @Override
     public AppVO getAppVO(App app) {
@@ -95,5 +103,23 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App>  implements AppS
             appVO.setUser(userVO);
             return appVO;
         }).collect(Collectors.toList());
+    }
+
+    @Override
+    public Flux<String> chatToGenCode(Long appId, String message, User loginUser) {
+        // 1. 参数校验
+        ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR, "应用 ID 不能为空");
+        ThrowUtils.throwIf(StrUtil.isBlank(message), ErrorCode.PARAMS_ERROR, "用户消息不能为空");
+        ThrowUtils.throwIf(loginUser == null, ErrorCode.NOT_LOGIN_ERROR);
+        User user = userService.getById(loginUser.getId());
+        ThrowUtils.throwIf(user == null || !user.getId().equals(loginUser.getId()), ErrorCode.NOT_LOGIN_ERROR);
+        App app = this.getById(appId);
+        ThrowUtils.throwIf(app == null || !app.getUserId().equals(loginUser.getId()), ErrorCode.NOT_FOUND_ERROR);
+        String codeGenType = app.getCodeGenType();
+        CodeGenTypeEnum codeGenTypeEnum = CodeGenTypeEnum.getEnumByValue(codeGenType);
+        if (codeGenTypeEnum == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "代码生成类型错误");
+        }
+        return aiCodeGeneratorFacade.generateAndSaveCodeStream(message, codeGenTypeEnum, appId);
     }
 }
