@@ -1,6 +1,7 @@
 package com.rsc.aicode.core;
 
 import com.rsc.aicode.ai.AiCodeGeneratorService;
+import com.rsc.aicode.ai.AiCodeGeneratorServiceFactory;
 import com.rsc.aicode.ai.Model.HtmlCodeResult;
 import com.rsc.aicode.ai.Model.MultiFileCodeResult;
 import com.rsc.aicode.core.parser.CodeParserExecutor;
@@ -20,7 +21,7 @@ import java.io.File;
 public class AiCodeGeneratorFacade {
 
     @Resource
-    AiCodeGeneratorService aiCodeGeneratorService;
+    AiCodeGeneratorServiceFactory aiCodeGeneratorServiceFactory;
 
     /**
      * 统一入口：根据类型生成并保存代码（使用 appId）
@@ -33,6 +34,7 @@ public class AiCodeGeneratorFacade {
         if (codeGenTypeEnum == null) {
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "生成类型为空");
         }
+        AiCodeGeneratorService aiCodeGeneratorService = aiCodeGeneratorServiceFactory.getAiCodeGeneratorService(appId);
         return switch (codeGenTypeEnum) {
             case HTML -> {
                 HtmlCodeResult result = aiCodeGeneratorService.generateHtmlCode(userMessage);
@@ -60,6 +62,7 @@ public class AiCodeGeneratorFacade {
         if (codeGenTypeEnum == null) {
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "生成类型为空");
         }
+        AiCodeGeneratorService aiCodeGeneratorService = aiCodeGeneratorServiceFactory.getAiCodeGeneratorService(appId);
         return switch (codeGenTypeEnum) {
             case HTML -> {
                 Flux<String> codeStream = aiCodeGeneratorService.generateHtmlCodeStream(userMessage);

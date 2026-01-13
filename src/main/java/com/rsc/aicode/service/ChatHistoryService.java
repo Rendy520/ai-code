@@ -6,6 +6,7 @@ import com.mybatisflex.core.service.IService;
 import com.rsc.aicode.model.dto.chathistory.ChatHistoryQueryRequest;
 import com.rsc.aicode.model.entity.ChatHistory;
 import com.rsc.aicode.model.entity.User;
+import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 
 import java.time.LocalDateTime;
 
@@ -23,4 +24,6 @@ public interface ChatHistoryService extends IService<ChatHistory> {
     boolean addChatMessage(Long appId, String message, String messageType, Long userId);
 
     boolean deleteByAppId(Long appId);
+
+    int loadChatHistoryToMemory(Long appId, MessageWindowChatMemory chatMemory, int maxCount);
 }
