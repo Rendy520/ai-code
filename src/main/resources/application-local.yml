@@ -13,6 +13,6 @@ langchain4j:
       base-url: https://api.deepseek.com
       api-key: sk-827780a75e234861a10c6cff3c923a95
       model-name: deepseek-chat
-      max-tokens: 6000
+      max-tokens: 8192
       log-requests: true
       log-responses: true

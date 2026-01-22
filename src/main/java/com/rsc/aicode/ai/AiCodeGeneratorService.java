@@ -4,6 +4,7 @@ import com.rsc.aicode.ai.Model.HtmlCodeResult;
 import com.rsc.aicode.ai.Model.MultiFileCodeResult;
 import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.SystemMessage;
+import dev.langchain4j.service.TokenStream;
 import dev.langchain4j.service.UserMessage;
 import reactor.core.publisher.Flux;
 
@@ -46,5 +47,5 @@ public interface AiCodeGeneratorService {
     Flux<String> generateMultiFileCodeStream(String userMessage);
 
     @SystemMessage(fromResource = "prompt/codegen-vue-project-system-prompt.txt")
-    Flux<String> generateVueProjectCodeStream(@MemoryId Long memoryId, @UserMessage String userMessage);
+    TokenStream generateVueProjectCodeStream(@MemoryId Long memoryId, @UserMessage String userMessage);
 }
