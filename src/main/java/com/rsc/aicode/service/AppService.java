@@ -2,6 +2,7 @@ package com.rsc.aicode.service;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.core.service.IService;
+import com.rsc.aicode.model.dto.app.AppAddRequest;
 import com.rsc.aicode.model.dto.app.AppQueryRequest;
 import com.rsc.aicode.model.entity.App;
 import com.rsc.aicode.model.entity.User;
@@ -16,6 +17,8 @@ import java.util.List;
  * @author 程序员小帅
  */
 public interface AppService extends IService<App> {
+
+    public Long createApp(AppAddRequest appAddRequest, User loginUser);
 
     public AppVO getAppVO(App app);
 
