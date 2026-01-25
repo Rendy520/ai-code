@@ -2,7 +2,7 @@ package com.rsc.aicode.ai;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
-import com.rsc.aicode.ai.tools.FileWriteTool;
+import com.rsc.aicode.ai.tools.*;
 import com.rsc.aicode.exception.BusinessException;
 import com.rsc.aicode.exception.ErrorCode;
 import com.rsc.aicode.model.enums.CodeGenTypeEnum;
@@ -22,21 +22,18 @@ import java.time.Duration;
 @Slf4j
 @Configuration
 public class AiCodeGeneratorServiceFactory {
-
     @Resource
     private ChatModel chatModel;
-
     @Resource
     private StreamingChatModel openAiStreamingChatModel;
-
     @Resource
     private StreamingChatModel reasoningStreamingChatModel;
-
     @Resource
     private RedisChatMemoryStore redisChatMemoryStore;
-
     @Resource
     private ChatHistoryService chatHistoryService;
+    @Resource
+    private ToolManager toolManager;
 
     /**
      * AI 服务实例缓存
@@ -84,7 +81,7 @@ public class AiCodeGeneratorServiceFactory {
             case VUE_PROJECT -> AiServices.builder(AiCodeGeneratorService.class)
                     .streamingChatModel(reasoningStreamingChatModel)
                     .chatMemoryProvider(memoryId -> chatMemory)
-                    .tools(new FileWriteTool())
+                    .tools(toolManager.getAllTools())
                     // 处理工具调用幻觉问题
                     .hallucinatedToolNameStrategy(toolExecutionRequest -> ToolExecutionResultMessage.from(
                             toolExecutionRequest, "Error: there is no tool called " + toolExecutionRequest.name()
