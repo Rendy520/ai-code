@@ -14,6 +14,9 @@ import java.io.File;
 
 import static org.bsc.langgraph4j.action.AsyncNodeAction.node_async;
 
+/**
+ * 项目构建节点
+ */
 @Slf4j
 public class ProjectBuilderNode {
 
@@ -42,7 +45,6 @@ public class ProjectBuilderNode {
                 log.error("Vue 项目构建异常: {}", e.getMessage(), e);
                 buildResultDir = generatedCodeDir; // 异常时返回原路径
             }
-
             // 更新状态
             context.setCurrentStep("项目构建");
             context.setBuildResultDir(buildResultDir);

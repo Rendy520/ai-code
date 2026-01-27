@@ -16,6 +16,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Logo 图片生成工具
+ */
 @Slf4j
 @Component
 public class LogoGeneratorTool {

@@ -1,9 +1,7 @@
 package com.rsc.aicode.langgraph4j.node;
 
 import com.rsc.aicode.langgraph4j.ai.ImageCollectionPlanService;
-import com.rsc.aicode.langgraph4j.ai.ImageCollectionService;
 import com.rsc.aicode.langgraph4j.model.ImageCollectionPlan;
-import com.rsc.aicode.langgraph4j.model.enums.ImageCategoryEnum;
 import com.rsc.aicode.langgraph4j.model.ImageResource;
 import com.rsc.aicode.langgraph4j.state.WorkflowContext;
 import com.rsc.aicode.langgraph4j.tools.ImageSearchTool;
@@ -16,15 +14,13 @@ import org.bsc.langgraph4j.action.AsyncNodeAction;
 import org.bsc.langgraph4j.prebuilt.MessagesState;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import static org.bsc.langgraph4j.action.AsyncNodeAction.node_async;
 
 /**
- * 图片收集节点
- * 使用AI进行工具调用，收集不同类型的图片
+ * 图片收集节点（并发）
  */
 @Slf4j
 public class ImageCollectorNode {

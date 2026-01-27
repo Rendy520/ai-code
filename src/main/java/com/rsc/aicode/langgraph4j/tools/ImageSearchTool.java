@@ -16,6 +16,9 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 图片搜索工具（根据关键词搜索内容图片）
+ */
 @Slf4j
 @Component
 public class ImageSearchTool {
@@ -54,4 +57,4 @@ public class ImageSearchTool {
         }
         return imageList;
     }
-}
+} 

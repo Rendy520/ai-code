@@ -69,14 +69,14 @@ public class WorkflowContext implements Serializable {
     private String buildResultDir;
 
     /**
-     * 错误信息
-     */
-    private String errorMessage;
-
-    /**
      * 质量检查结果
      */
     private QualityResult qualityResult;
+
+    /**
+     * 错误信息
+     */
+    private String errorMessage;
 
     @Serial
     private static final long serialVersionUID = 1L;

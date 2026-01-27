@@ -15,6 +15,9 @@ import java.util.Map;
 import static org.bsc.langgraph4j.StateGraph.END;
 import static org.bsc.langgraph4j.StateGraph.START;
 
+/**
+ * 工作流应用（模拟状态流转）
+ */
 @Slf4j
 public class WorkflowApp {
 

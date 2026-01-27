@@ -20,6 +20,9 @@ import static org.bsc.langgraph4j.StateGraph.END;
 import static org.bsc.langgraph4j.StateGraph.START;
 import static org.bsc.langgraph4j.action.AsyncEdgeAction.edge_async;
 
+/**
+ * 代码生成工作流（实际可用）
+ */
 @Slf4j
 public class CodeGenWorkflow {
 
@@ -34,8 +37,8 @@ public class CodeGenWorkflow {
                     .addNode("prompt_enhancer", PromptEnhancerNode.create())
                     .addNode("router", RouterNode.create())
                     .addNode("code_generator", CodeGeneratorNode.create())
-                    .addNode("project_builder", ProjectBuilderNode.create())
                     .addNode("code_quality_check", CodeQualityCheckNode.create())
+                    .addNode("project_builder", ProjectBuilderNode.create())
 
                     // 添加边
                     .addEdge(START, "image_collector")
@@ -93,6 +96,12 @@ public class CodeGenWorkflow {
         return finalContext;
     }
 
+    /**
+     * 根据质检结果决定下一步
+     *
+     * @param state
+     * @return
+     */
     private String routeAfterQualityCheck(MessagesState<String> state) {
         WorkflowContext context = WorkflowContext.getContext(state);
         QualityResult qualityResult = context.getQualityResult();
@@ -106,6 +115,12 @@ public class CodeGenWorkflow {
         return routeBuildOrSkip(state);
     }
 
+    /**
+     * 根据代码生成类型决定是否需要构建
+     *
+     * @param state
+     * @return
+     */
     private String routeBuildOrSkip(MessagesState<String> state) {
         WorkflowContext context = WorkflowContext.getContext(state);
         CodeGenTypeEnum generationType = context.getGenerationType();

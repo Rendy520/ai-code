@@ -21,13 +21,16 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Mermaid 架构图生成工具
+ */
 @Slf4j
 @Component
 public class MermaidDiagramTool {
 
     @Resource
     private CosManager cosManager;
-
+    
     @Tool("将 Mermaid 代码转换为架构图图片，用于展示系统结构和技术关系")
     public List<ImageResource> generateMermaidDiagram(@P("Mermaid 图表代码") String mermaidCode,
                                                       @P("架构图描述") String description) {
@@ -83,4 +86,4 @@ public class MermaidDiagramTool {
         FileUtil.del(tempInputFile);
         return tempOutputFile;
     }
-}
+} 
