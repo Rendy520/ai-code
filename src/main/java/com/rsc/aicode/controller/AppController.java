@@ -16,7 +16,6 @@ import com.rsc.aicode.exception.ErrorCode;
 import com.rsc.aicode.exception.ThrowUtils;
 import com.rsc.aicode.model.dto.app.*;
 import com.rsc.aicode.model.entity.User;
-import com.rsc.aicode.model.enums.CodeGenTypeEnum;
 import com.rsc.aicode.model.vo.AppVO;
 import com.rsc.aicode.service.ProjectDownloadService;
 import com.rsc.aicode.service.UserService;
@@ -24,6 +23,7 @@ import com.rsc.aicode.service.UserService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.MediaType;
 import org.springframework.http.codec.ServerSentEvent;
 import org.springframework.web.bind.annotation.*;
@@ -261,6 +261,11 @@ public class AppController {
      * @return 精选应用列表
      */
     @PostMapping("/good/list/page/vo")
+    @Cacheable(
+            value = "good_app_page",
+            key = "T(com.rsc.aicode.utils.CacheKeyUtils).generateKey(#appQueryRequest)",
+            condition = "#appQueryRequest.pageNum <= 10"
+    )
     public BaseResponse<Page<AppVO>> listGoodAppVOByPage(@RequestBody AppQueryRequest appQueryRequest) {
         ThrowUtils.throwIf(appQueryRequest == null, ErrorCode.PARAMS_ERROR);
         // 限制每页最多 20 个
