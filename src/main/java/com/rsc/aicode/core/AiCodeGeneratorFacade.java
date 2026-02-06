@@ -5,6 +5,8 @@ import com.rsc.aicode.ai.AiCodeGeneratorService;
 import com.rsc.aicode.ai.AiCodeGeneratorServiceFactory;
 import com.rsc.aicode.ai.Model.HtmlCodeResult;
 import com.rsc.aicode.ai.Model.MultiFileCodeResult;
+import com.rsc.aicode.constant.AppConstant;
+import com.rsc.aicode.core.builder.VueProjectBuilder;
 import com.rsc.aicode.core.parser.CodeParserExecutor;
 import com.rsc.aicode.core.saver.CodeFileSaverExecutor;
 import com.rsc.aicode.exception.BusinessException;
@@ -29,6 +31,8 @@ public class AiCodeGeneratorFacade {
 
     @Resource
     AiCodeGeneratorServiceFactory aiCodeGeneratorServiceFactory;
+    @Resource
+    private VueProjectBuilder vueProjectBuilder;
 
     /**
      * 统一入口：根据类型生成并保存代码（使用 appId）
@@ -82,7 +86,7 @@ public class AiCodeGeneratorFacade {
             }
             case VUE_PROJECT -> {
                 TokenStream tokenStream = aiCodeGeneratorService.generateVueProjectCodeStream(appId, userMessage);
-                yield processTokenStream(tokenStream);
+                yield processTokenStream(tokenStream, appId);
             }
             default -> {
                 String errorMessage = "不支持的生成类型：" + codeGenTypeEnum.getValue();
@@ -91,7 +95,7 @@ public class AiCodeGeneratorFacade {
         };
     }
 
-    private Flux<String> processTokenStream(TokenStream tokenStream) {
+    private Flux<String> processTokenStream(TokenStream tokenStream, Long appId) {
         return Flux.create(sink -> {
             tokenStream.onPartialResponse((String partialResponse) -> {
                         AiResponseMessage aiResponseMessage = new AiResponseMessage(partialResponse);
@@ -106,6 +110,9 @@ public class AiCodeGeneratorFacade {
                         sink.next(JSONUtil.toJsonStr(toolExecutedMessage));
                     })
                     .onCompleteResponse((ChatResponse response) -> {
+                        // 执行 Vue 项目构建（同步执行，确保预览时项目已就绪）
+                        String projectPath = AppConstant.CODE_OUTPUT_ROOT_DIR + File.separator + "vue_project_" + appId;
+                        vueProjectBuilder.buildProject(projectPath);
                         sink.complete();
                     })
                     .onError((Throwable error) -> {

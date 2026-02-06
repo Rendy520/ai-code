@@ -1,6 +1,7 @@
 ### 自定义 ###
 application-local.yml
 tmp
+*.log
 
 ### 默认 ###
 HELP.md
