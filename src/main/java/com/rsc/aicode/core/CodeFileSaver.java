@@ -3,8 +3,8 @@ package com.rsc.aicode.core;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
-import com.rsc.aicode.ai.Model.HtmlCodeResult;
-import com.rsc.aicode.ai.Model.MultiFileCodeResult;
+import com.rsc.aicode.ai.model.HtmlCodeResult;
+import com.rsc.aicode.ai.model.MultiFileCodeResult;
 import com.rsc.aicode.constant.AppConstant;
 import com.rsc.aicode.model.enums.CodeGenTypeEnum;
 
