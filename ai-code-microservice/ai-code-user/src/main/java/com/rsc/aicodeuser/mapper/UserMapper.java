@@ -1,4 +1,4 @@
-package com.rsc.aicode.mapper;
+package com.rsc.aicodeuser.mapper;
 
 import com.mybatisflex.core.BaseMapper;
 import com.rsc.aicode.model.entity.User;

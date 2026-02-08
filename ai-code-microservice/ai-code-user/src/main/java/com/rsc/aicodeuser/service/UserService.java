@@ -1,4 +1,4 @@
-package com.rsc.aicode.service;
+package com.rsc.aicodeuser.service;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.core.service.IService;

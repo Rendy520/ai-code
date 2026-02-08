@@ -1,4 +1,4 @@
-package com.rsc.aicode.controller;
+package com.rsc.aicodeuser.controller;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.mybatisflex.core.paginate.Page;
@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import com.rsc.aicode.model.entity.User;
-import com.rsc.aicode.service.UserService;
+import com.rsc.aicodeuser.service.UserService;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
@@ -37,7 +37,7 @@ public class UserController {
     private UserService userService;
 
     @PostMapping("register")
-    public BaseResponse<Long> userRegister(@RequestBody UserRegisterRequest  userRegisterRequest) {
+    public BaseResponse<Long> userRegister(@RequestBody UserRegisterRequest userRegisterRequest) {
         ThrowUtils.throwIf(userRegisterRequest == null, ErrorCode.PARAMS_ERROR);
         String userAccount = userRegisterRequest.getUserAccount();
         String userPassword = userRegisterRequest.getUserPassword();

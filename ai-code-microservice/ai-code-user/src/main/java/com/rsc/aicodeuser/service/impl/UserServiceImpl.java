@@ -1,26 +1,24 @@
-package com.rsc.aicode.service.impl;
+package com.rsc.aicodeuser.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
-import com.rsc.aicode.common.ResultUtils;
 import com.rsc.aicode.exception.BusinessException;
 import com.rsc.aicode.exception.ErrorCode;
 import com.rsc.aicode.exception.ThrowUtils;
 import com.rsc.aicode.model.dto.UserQueryRequest;
 import com.rsc.aicode.model.entity.User;
-import com.rsc.aicode.mapper.UserMapper;
+import com.rsc.aicodeuser.mapper.UserMapper;
 import com.rsc.aicode.model.enums.UserRoleEnum;
 import com.rsc.aicode.model.vo.LoginUserVO;
 import com.rsc.aicode.model.vo.UserVO;
-import com.rsc.aicode.service.UserService;
+import com.rsc.aicodeuser.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 
-import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
