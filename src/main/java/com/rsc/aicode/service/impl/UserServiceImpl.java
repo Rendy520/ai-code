@@ -20,6 +20,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 
+import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -77,6 +78,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>  implements U
                 .userPassword(encryptPassword)
                 .userName("无名")
                 .userRole(UserRoleEnum.USER.getValue())
+                .userAvatar("https://api.dicebear.com/9.x/adventurer/svg?seed=" + userAccount)
                 .build();
         boolean saveResult = this.save(user);
         ThrowUtils.throwIf(!saveResult, ErrorCode.SYSTEM_ERROR, "注册失败, 数据库错误");

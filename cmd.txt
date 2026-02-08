@@ -1,0 +1,16 @@
+front-end:
+    localhost:5173
+backend:
+    localhost:8123
+knife4j:
+    localhost:8123/api/doc.html
+grafana:
+    localhost:3000
+prometheus:
+    localhost:9090
+    prometheus.exe --config.file=D:\work\ai-code\prometheus.yml
+nginx:
+    D:\env\nginx-1.28.1\nginx.exe
+mysql:
+    mysql -uroot -p123456
+
