@@ -1,4 +1,4 @@
-package com.rsc.aicode.config;
+package com.rsc.aicode.ratelimit.config;
 
 import org.redisson.Redisson;
 import org.redisson.api.RedissonClient;

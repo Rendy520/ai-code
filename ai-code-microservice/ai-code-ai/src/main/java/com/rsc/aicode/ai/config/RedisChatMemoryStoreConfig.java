@@ -1,4 +1,4 @@
-package com.rsc.aicode.config;
+package com.rsc.aicode.ai.config;
 
 import dev.langchain4j.community.store.memory.chat.redis.RedisChatMemoryStore;
 import lombok.Data;
