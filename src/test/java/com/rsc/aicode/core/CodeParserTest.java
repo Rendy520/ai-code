@@ -1,7 +1,7 @@
 package com.rsc.aicode.core;
 
-import com.rsc.aicode.ai.model.HtmlCodeResult;
-import com.rsc.aicode.ai.model.MultiFileCodeResult;
+import com.rsc.aicode.ai.Model.HtmlCodeResult;
+import com.rsc.aicode.ai.Model.MultiFileCodeResult;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
