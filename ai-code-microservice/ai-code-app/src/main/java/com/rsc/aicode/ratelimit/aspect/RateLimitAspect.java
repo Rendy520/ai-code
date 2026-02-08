@@ -2,9 +2,9 @@ package com.rsc.aicode.ratelimit.aspect;
 
 import com.rsc.aicode.exception.BusinessException;
 import com.rsc.aicode.exception.ErrorCode;
+import com.rsc.aicode.innerservice.InnerUserService;
 import com.rsc.aicode.model.entity.User;
 import com.rsc.aicode.ratelimit.annotation.RateLimit;
-import com.rsc.aicode.service.UserService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -29,8 +29,6 @@ import java.time.Duration;
 public class RateLimitAspect {
     @Resource
     private RedissonClient redissonClient;
-    @Resource
-    private UserService userService;
 
     @Before("@annotation(rateLimit)")
     public void doBefore(JoinPoint point, RateLimit rateLimit) {
@@ -68,7 +66,7 @@ public class RateLimitAspect {
                     ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
                     if (attributes != null) {
                         HttpServletRequest request = attributes.getRequest();
-                        User loginUser = userService.getLoginUser(request);
+                        User loginUser = InnerUserService.getLoginUser(request);
                         keyBuilder.append("user:").append(loginUser.getId());
                     } else {
                         // 无法获取请求上下文，使用IP限流
@@ -109,48 +107,3 @@ public class RateLimitAspect {
         return ip != null ? ip : "unknown";
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

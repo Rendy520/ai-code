@@ -8,9 +8,9 @@ import com.rsc.aicode.common.ResultUtils;
 import com.rsc.aicode.constant.UserConstant;
 import com.rsc.aicode.exception.ErrorCode;
 import com.rsc.aicode.exception.ThrowUtils;
+import com.rsc.aicode.innerservice.InnerUserService;
 import com.rsc.aicode.model.dto.chathistory.ChatHistoryQueryRequest;
 import com.rsc.aicode.model.entity.User;
-import com.rsc.aicode.service.UserService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +18,6 @@ import com.rsc.aicode.model.entity.ChatHistory;
 import com.rsc.aicode.service.ChatHistoryService;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 /**
  * 对话历史 控制层。
@@ -31,9 +30,6 @@ public class ChatHistoryController {
 
     @Resource
     private ChatHistoryService chatHistoryService;
-
-    @Resource
-    private UserService userService;
 
     /**
      * 分页查询某个应用的对话历史（游标查询）
@@ -49,7 +45,7 @@ public class ChatHistoryController {
                                                               @RequestParam(defaultValue = "10") int pageSize,
                                                               @RequestParam(required = false) LocalDateTime lastCreateTime,
                                                               HttpServletRequest request) {
-        User loginUser = userService.getLoginUser(request);
+        User loginUser = InnerUserService.getLoginUser(request);
         Page<ChatHistory> result = chatHistoryService.listAppChatHistoryByPage(appId, pageSize, lastCreateTime, loginUser);
         return ResultUtils.success(result);
     }

@@ -6,7 +6,6 @@ import cn.hutool.json.JSONUtil;
 import com.rsc.aicode.ai.model.message.*;
 import com.rsc.aicode.ai.tools.BaseTool;
 import com.rsc.aicode.ai.tools.ToolManager;
-import com.rsc.aicode.constant.AppConstant;
 import com.rsc.aicode.core.builder.VueProjectBuilder;
 import com.rsc.aicode.model.entity.User;
 import com.rsc.aicode.model.enums.ChatHistoryMessageTypeEnum;

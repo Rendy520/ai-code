@@ -16,6 +16,8 @@ import com.rsc.aicode.core.handler.StreamHandlerExecutor;
 import com.rsc.aicode.exception.BusinessException;
 import com.rsc.aicode.exception.ErrorCode;
 import com.rsc.aicode.exception.ThrowUtils;
+import com.rsc.aicode.innerservice.InnerScreenshotService;
+import com.rsc.aicode.innerservice.InnerUserService;
 import com.rsc.aicode.model.dto.app.AppAddRequest;
 import com.rsc.aicode.model.dto.app.AppQueryRequest;
 import com.rsc.aicode.model.entity.App;
@@ -25,14 +27,10 @@ import com.rsc.aicode.model.enums.ChatHistoryMessageTypeEnum;
 import com.rsc.aicode.model.enums.CodeGenTypeEnum;
 import com.rsc.aicode.model.vo.AppVO;
 import com.rsc.aicode.model.vo.UserVO;
-import com.rsc.aicode.monitor.MonitorContext;
-import com.rsc.aicode.monitor.MonitorContextHolder;
 import com.rsc.aicode.service.AppService;
-import com.rsc.aicode.service.ScreenshotService;
-import com.rsc.aicode.service.UserService;
-import com.rsc.aicode.utils.WebScreenshotUtils;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
@@ -52,7 +50,8 @@ import java.util.stream.Collectors;
 public class AppServiceImpl extends ServiceImpl<AppMapper, App>  implements AppService{
 
     @Resource
-    private UserService userService;
+    @Lazy
+    private InnerUserService userService;
     @Resource
     private AiCodeGeneratorFacade aiCodeGeneratorFacade;
     @Resource
@@ -62,7 +61,8 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App>  implements AppS
     @Resource
     private VueProjectBuilder vueProjectBuilder;
     @Resource
-    private ScreenshotService screenshotService;
+    @Lazy
+    private InnerScreenshotService screenshotService;
     @Resource
     private AiCodeGenTypeRoutingServiceFactory aiCodeGenTypeRoutingServiceFactory;
 
@@ -171,21 +171,10 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App>  implements AppS
         }
         // 5. 通过校验后，添加用户消息到对话历史
         chatHistoryService.addChatMessage(appId, message, ChatHistoryMessageTypeEnum.USER.getValue(), loginUser.getId());
-        // 6. 设置监控上下文
-        MonitorContextHolder.setContext(
-                MonitorContext.builder()
-                        .userId(loginUser.getId().toString())
-                        .appId(appId.toString())
-                        .build()
-        );
-        // 7. 调用 AI 生成代码（流式）
+        // 6. 调用 AI 生成代码（流式）
         Flux<String> codeStream = aiCodeGeneratorFacade.generateAndSaveCodeStream(message, codeGenTypeEnum, appId);
-        // 8. 收集 AI 响应内容并在完成后记录到对话历史
-        return streamHandlerExecutor.doExecute(codeStream, chatHistoryService, appId, loginUser, codeGenTypeEnum)
-                .doFinally(signalType -> {
-                    // 流结束时清理（无论成功/失败/取消）
-                    MonitorContextHolder.clearContext();
-                });
+        // 7. 收集 AI 响应内容并在完成后记录到对话历史
+        return streamHandlerExecutor.doExecute(codeStream, chatHistoryService, appId, loginUser, codeGenTypeEnum);
     }
 
     @Override
