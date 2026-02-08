@@ -23,7 +23,7 @@ spring:
       password:
       ttl: 3600
 server:
-  port: 8124
+  port: 8125
   servlet:
     context-path: /api
     session:
@@ -33,7 +33,7 @@ server:
 springdoc:
   group-configs:
     - group: 'default'
-      packages-to-scan: com.rsc.aicodeapp.controller
+      packages-to-scan: com.rsc.aicode.controller
 # knife4j
 knife4j:
   enable: true
