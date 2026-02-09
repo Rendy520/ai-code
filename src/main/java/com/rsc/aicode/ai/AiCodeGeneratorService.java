@@ -1,7 +1,7 @@
 package com.rsc.aicode.ai;
 
-import com.rsc.aicode.ai.Model.HtmlCodeResult;
-import com.rsc.aicode.ai.Model.MultiFileCodeResult;
+import com.rsc.aicode.ai.model.HtmlCodeResult;
+import com.rsc.aicode.ai.model.MultiFileCodeResult;
 import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.TokenStream;

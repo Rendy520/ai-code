@@ -1,16 +1,14 @@
 package com.rsc.aicode.core.handler;
 
-import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
+import com.rsc.aicode.ai.model.message.*;
 import com.rsc.aicode.ai.tools.BaseTool;
 import com.rsc.aicode.ai.tools.ToolManager;
-import com.rsc.aicode.constant.AppConstant;
 import com.rsc.aicode.core.builder.VueProjectBuilder;
 import com.rsc.aicode.model.entity.User;
 import com.rsc.aicode.model.enums.ChatHistoryMessageTypeEnum;
-import com.rsc.aicode.model.message.*;
 import com.rsc.aicode.service.ChatHistoryService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

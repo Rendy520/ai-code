@@ -1,6 +1,6 @@
 package com.rsc.aicode.core.parser;
 
-import com.rsc.aicode.ai.Model.HtmlCodeResult;
+import com.rsc.aicode.ai.model.HtmlCodeResult;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

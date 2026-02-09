@@ -1,4 +1,4 @@
-package com.rsc.aicode.model.message;
+package com.rsc.aicode.ai.model.message;
 
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
 import lombok.Data;

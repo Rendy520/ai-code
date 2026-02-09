@@ -1,7 +1,7 @@
 package com.rsc.aicode.core;
 
-import com.rsc.aicode.ai.Model.HtmlCodeResult;
-import com.rsc.aicode.ai.Model.MultiFileCodeResult;
+import com.rsc.aicode.ai.model.HtmlCodeResult;
+import com.rsc.aicode.ai.model.MultiFileCodeResult;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

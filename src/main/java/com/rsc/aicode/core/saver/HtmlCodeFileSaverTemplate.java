@@ -1,7 +1,7 @@
 package com.rsc.aicode.core.saver;
 
 import cn.hutool.core.util.StrUtil;
-import com.rsc.aicode.ai.Model.HtmlCodeResult;
+import com.rsc.aicode.ai.model.HtmlCodeResult;
 import com.rsc.aicode.exception.BusinessException;
 import com.rsc.aicode.exception.ErrorCode;
 import com.rsc.aicode.model.enums.CodeGenTypeEnum;
