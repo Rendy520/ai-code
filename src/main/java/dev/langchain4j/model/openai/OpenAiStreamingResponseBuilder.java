@@ -110,8 +110,6 @@ public class OpenAiStreamingResponseBuilder {
         }
 
         if (delta.toolCalls() != null) {
-            System.out.println("OLOLO " + delta.toolCalls()); // TODO
-
             for (ToolCall toolCall : delta.toolCalls()) {
 
                 ToolExecutionRequestBuilder builder = this.indexToToolExecutionRequestBuilder.computeIfAbsent(
@@ -224,7 +222,12 @@ public class OpenAiStreamingResponseBuilder {
                     .build();
         }
 
-        return null;
+        // Fallback: return an empty AiMessage instead of null to prevent
+        // IllegalArgumentException in ChatModelResponseContext
+        return ChatResponse.builder()
+                .aiMessage(AiMessage.from(""))
+                .metadata(chatResponseMetadata)
+                .build();
     }
 
     private static class ToolExecutionRequestBuilder {
