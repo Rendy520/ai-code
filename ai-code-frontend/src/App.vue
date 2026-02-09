@@ -1,13 +1,23 @@
 <script setup lang="ts">
 import BasicLayout from '@/layouts/BasicLayout.vue'
+
+const themeConfig = {
+  token: {
+    colorPrimary: '#1677ff',
+    borderRadius: 8,
+    colorBgContainer: '#ffffff',
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  },
+}
 </script>
 
 <template>
-  <BasicLayout />
+  <a-config-provider :theme="themeConfig">
+    <BasicLayout />
+  </a-config-provider>
 </template>
 
 <style>
-/* 全局样式优化 */
 * {
   box-sizing: border-box;
 }
@@ -15,9 +25,7 @@ import BasicLayout from '@/layouts/BasicLayout.vue'
 body {
   margin: 0;
   padding: 0;
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell',
-    'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  background: #f5f5f5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;

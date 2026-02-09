@@ -76,7 +76,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>  implements U
         User user = User.builder()
                 .userAccount(userAccount)
                 .userPassword(encryptPassword)
-                .userName("无名")
+                .userName(userAccount)
                 .userRole(UserRoleEnum.USER.getValue())
                 .userAvatar("https://api.dicebear.com/9.x/adventurer/svg?seed=" + userAccount)
                 .build();

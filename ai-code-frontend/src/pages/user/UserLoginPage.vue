@@ -1,6 +1,6 @@
 <template>
   <div id="userLoginPage">
-    <h2 class="title">鱼皮 AI 应用生成 - 用户登录</h2>
+    <h2 class="title">小帅 AI 应用生成 - 用户登录</h2>
     <div class="desc">不写一行代码，生成完整应用</div>
     <a-form :model="formState" name="basic" autocomplete="off" @finish="handleSubmit">
       <a-form-item name="userAccount" :rules="[{ required: true, message: '请输入账号' }]">
@@ -63,25 +63,31 @@ const handleSubmit = async (values: any) => {
 <style scoped>
 #userLoginPage {
   background: white;
-  max-width: 720px;
-  padding: 24px;
-  margin: 24px auto;
+  max-width: 420px;
+  padding: 32px 40px;
+  margin: 80px auto;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
 .title {
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
 }
 
 .desc {
   text-align: center;
-  color: #bbb;
-  margin-bottom: 16px;
+  color: #999;
+  margin-bottom: 24px;
+  font-size: 14px;
 }
 
 .tips {
   text-align: right;
-  color: #bbb;
+  color: #999;
   font-size: 13px;
   margin-bottom: 16px;
 }

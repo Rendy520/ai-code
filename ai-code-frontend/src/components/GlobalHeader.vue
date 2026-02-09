@@ -6,7 +6,7 @@
         <RouterLink to="/">
           <div class="header-left">
             <img class="logo" src="@/assets/logo.png" alt="Logo" />
-            <h1 class="site-title">鱼皮应用生成</h1>
+            <h1 class="site-title">小帅应用生成</h1>
           </div>
         </RouterLink>
       </a-col>
@@ -26,7 +26,7 @@
             <a-dropdown>
               <a-space>
                 <a-avatar :src="loginUserStore.loginUser.userAvatar" />
-                {{ loginUserStore.loginUser.userName ?? '无名' }}
+                {{ loginUserStore.loginUser.userAccount ?? '无名' }}
               </a-space>
               <template #overlay>
                 <a-menu>
@@ -82,11 +82,6 @@ const originItems = [
     label: '应用管理',
     title: '应用管理',
   },
-  {
-    key: 'others',
-    label: h('a', { href: 'https://www.codefather.cn', target: '_blank' }, '编程导航'),
-    title: '编程导航',
-  },
 ]
 
 // 过滤菜单项
@@ -135,26 +130,31 @@ const doLogout = async () => {
 .header {
   background: #fff;
   padding: 0 24px;
+  border-bottom: 1px solid #f0f0f0;
+  line-height: 56px;
+  height: 56px;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .logo {
-  height: 48px;
-  width: 48px;
+  height: 32px;
+  width: 32px;
 }
 
 .site-title {
   margin: 0;
-  font-size: 18px;
-  color: #1890ff;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
 }
 
 .ant-menu-horizontal {
   border-bottom: none !important;
+  line-height: 55px;
 }
 </style>
