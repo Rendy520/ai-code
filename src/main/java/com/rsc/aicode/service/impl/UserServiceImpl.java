@@ -78,7 +78,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>  implements U
                 .userPassword(encryptPassword)
                 .userName(userAccount)
                 .userRole(UserRoleEnum.USER.getValue())
-                .userAvatar("https://api.dicebear.com/9.x/adventurer/svg?seed=" + userAccount)
+                .userAvatar("https://api.dicebear.com/9.x/adventurer/svg?scale=120&seed=" + userAccount)
                 .build();
         boolean saveResult = this.save(user);
         ThrowUtils.throwIf(!saveResult, ErrorCode.SYSTEM_ERROR, "注册失败, 数据库错误");

@@ -57,7 +57,7 @@
             </div>
             <div v-else class="ai-message">
               <div class="message-avatar">
-                <a-avatar :src="aiAvatar" />
+                <a-avatar :src="aiAvatar" style="transform: scale(0.75); transform-origin: center;" />
               </div>
               <div class="message-content">
                 <MarkdownRenderer v-if="message.content" :content="message.content" />
@@ -824,6 +824,7 @@ onUnmounted(() => {
   flex-direction: column;
   background: white;
   border-radius: 8px;
+  border: 1px solid #999;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   overflow: hidden;
 }
@@ -898,6 +899,9 @@ onUnmounted(() => {
 
 .input-wrapper {
   position: relative;
+  border: 1px solid #999;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .input-wrapper .ant-input {
@@ -917,6 +921,7 @@ onUnmounted(() => {
   flex-direction: column;
   background: white;
   border-radius: 8px;
+  border: 1px solid #999;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   overflow: hidden;
 }
@@ -926,7 +931,7 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 16px;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid #999;
 }
 
 .preview-header h3 {
@@ -1064,7 +1069,7 @@ onUnmounted(() => {
     border-radius: 3px;
     font-size: 12px;
     color: #d73a49;
-    border: 1px solid #e1e4e8;
+    border: 1px solid #999;
   }
 
   /* 编辑模式按钮样式 */

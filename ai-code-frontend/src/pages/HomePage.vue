@@ -143,8 +143,8 @@ onMounted(() => {
     <div class="container">
       <!-- 网站标题和描述 -->
       <div class="hero-section">
-        <h1 class="hero-title">AI 应用生成平台</h1>
-        <p class="hero-description">一句话轻松创建网站应用</p>
+        <h1 class="hero-title">一句话 做应用</h1>
+        <p class="hero-description">与 AI 对话轻松创建应用和网站</p>
       </div>
 
       <!-- 用户提示词输入框 -->
@@ -305,7 +305,7 @@ onMounted(() => {
 
 .prompt-input {
   border-radius: 8px;
-  border: 1px solid #e8e8e8;
+  border: 1px solid #999;
   font-size: 15px;
   padding: 16px 56px 16px 16px;
   background: #fff;
@@ -341,7 +341,7 @@ onMounted(() => {
   padding: 6px 18px;
   height: auto;
   background: #fff;
-  border: 1px solid #e8e8e8;
+  border: 1px solid #999;
   color: #666;
   transition: all 0.2s;
 }
