@@ -97,19 +97,8 @@ public class OpenAiStreamingResponseBuilder {
             this.contentBuilder.append(content);
         }
 
-        if (delta.functionCall() != null) {
-            FunctionCall functionCall = delta.functionCall();
-
-            if (functionCall.name() != null) {
-                this.toolNameBuilder.append(functionCall.name());
-            }
-
-            if (functionCall.arguments() != null) {
-                this.toolArgumentsBuilder.append(functionCall.arguments());
-            }
-        }
-
         if (delta.toolCalls() != null) {
+            // Prefer modern tool_calls over legacy function_call
             for (ToolCall toolCall : delta.toolCalls()) {
 
                 ToolExecutionRequestBuilder builder = this.indexToToolExecutionRequestBuilder.computeIfAbsent(
@@ -129,6 +118,17 @@ public class OpenAiStreamingResponseBuilder {
                 if (functionCall.arguments() != null) {
                     builder.argumentsBuilder.append(functionCall.arguments());
                 }
+            }
+        } else if (delta.functionCall() != null) {
+            // Legacy function_call format (only used when tool_calls is absent)
+            FunctionCall functionCall = delta.functionCall();
+
+            if (functionCall.name() != null) {
+                this.toolNameBuilder.append(functionCall.name());
+            }
+
+            if (functionCall.arguments() != null) {
+                this.toolArgumentsBuilder.append(functionCall.arguments());
             }
         }
     }
@@ -178,23 +178,7 @@ public class OpenAiStreamingResponseBuilder {
 
         String text = contentBuilder.toString();
 
-        String toolName = toolNameBuilder.toString();
-        if (!toolName.isEmpty()) {
-            ToolExecutionRequest toolExecutionRequest = ToolExecutionRequest.builder()
-                    .name(toolName)
-                    .arguments(toolArgumentsBuilder.toString())
-                    .build();
-
-            AiMessage aiMessage = isNullOrBlank(text) ?
-                    AiMessage.from(toolExecutionRequest) :
-                    AiMessage.from(text, singletonList(toolExecutionRequest));
-
-            return ChatResponse.builder()
-                    .aiMessage(aiMessage)
-                    .metadata(chatResponseMetadata)
-                    .build();
-        }
-
+        // Prefer modern tool_calls path over legacy function_call path
         if (!indexToToolExecutionRequestBuilder.isEmpty()) {
             List<ToolExecutionRequest> toolExecutionRequests = indexToToolExecutionRequestBuilder.values().stream()
                     .map(it -> ToolExecutionRequest.builder()
@@ -207,6 +191,23 @@ public class OpenAiStreamingResponseBuilder {
             AiMessage aiMessage = isNullOrBlank(text) ?
                     AiMessage.from(toolExecutionRequests) :
                     AiMessage.from(text, toolExecutionRequests);
+
+            return ChatResponse.builder()
+                    .aiMessage(aiMessage)
+                    .metadata(chatResponseMetadata)
+                    .build();
+        }
+
+        String toolName = toolNameBuilder.toString();
+        if (!toolName.isEmpty()) {
+            ToolExecutionRequest toolExecutionRequest = ToolExecutionRequest.builder()
+                    .name(toolName)
+                    .arguments(toolArgumentsBuilder.toString())
+                    .build();
+
+            AiMessage aiMessage = isNullOrBlank(text) ?
+                    AiMessage.from(toolExecutionRequest) :
+                    AiMessage.from(text, singletonList(toolExecutionRequest));
 
             return ChatResponse.builder()
                     .aiMessage(aiMessage)

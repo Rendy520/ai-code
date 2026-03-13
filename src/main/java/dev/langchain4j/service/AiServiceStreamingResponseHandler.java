@@ -119,6 +119,11 @@ class AiServiceStreamingResponseHandler implements StreamingChatResponseHandler 
         if (aiMessage.hasToolExecutionRequests()) {
             for (ToolExecutionRequest toolExecutionRequest : aiMessage.toolExecutionRequests()) {
                 String toolName = toolExecutionRequest.name();
+                LOG.debug("Executing tool '{}' with arguments (first 200 chars): [{}]",
+                        toolName,
+                        toolExecutionRequest.arguments() == null ? "null" :
+                                toolExecutionRequest.arguments().substring(0,
+                                        Math.min(200, toolExecutionRequest.arguments().length())));
                 ToolExecutor toolExecutor = toolExecutors.get(toolName);
                 String toolExecutionResult = toolExecutor.execute(toolExecutionRequest, memoryId);
                 ToolExecutionResultMessage toolExecutionResultMessage =
